@@ -1,0 +1,695 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #ffffff;
+  --foreground: #222222;
+  --card: #ffffff;
+  --card-foreground: #222222;
+  --popover: #ffffff;
+  --popover-foreground: #222222;
+  --primary: #FF385C;
+  --primary-foreground: #ffffff;
+  --secondary: #f7f7f7;
+  --secondary-foreground: #222222;
+  --muted: #f7f7f7;
+  --muted-foreground: #717171;
+  --accent: #FFF8F6;
+  --accent-foreground: #222222;
+  --destructive: #d93025;
+  --destructive-foreground: #ffffff;
+  --border: #dddddd;
+  --input: transparent;
+  --input-background: #ffffff;
+  --switch-background: #dddddd;
+  --font-weight-medium: 600;
+  --font-weight-normal: 400;
+  --ring: #FF385C;
+  --chart-1: #FF385C;
+  --chart-2: #00A699;
+  --chart-3: #FC642D;
+  --chart-4: #484848;
+  --chart-5: #767676;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #222222;
+  --sidebar-primary: #FF385C;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f7f7f7;
+  --sidebar-accent-foreground: #222222;
+  --sidebar-border: #dddddd;
+  --sidebar-ring: #FF385C;
+  
+  /* Accessibility variables */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --animation-duration: 0.2s;
+}
+
+.dark {
+  /* Enhanced dark theme with sophisticated gradients and colors */
+  --background: linear-gradient(135deg, #0a0a0f 0%, #141419 50%, #0f0f14 100%);
+  --background-solid: #0f0f14;
+  --foreground: #f8fafc;
+  --card: rgba(24, 24, 32, 0.8);
+  --card-gradient: linear-gradient(135deg, rgba(30, 30, 42, 0.9) 0%, rgba(20, 20, 28, 0.95) 100%);
+  --card-foreground: #f1f5f9;
+  --popover: rgba(18, 18, 24, 0.95);
+  --popover-foreground: #f1f5f9;
+  --primary: #ff4b6d;
+  --primary-glow: rgba(255, 75, 109, 0.3);
+  --primary-foreground: #ffffff;
+  --secondary: rgba(45, 45, 58, 0.8);
+  --secondary-foreground: #e2e8f0;
+  --muted: rgba(38, 38, 48, 0.6);
+  --muted-foreground: #94a3b8;
+  --accent: rgba(30, 30, 42, 0.7);
+  --accent-foreground: #f1f5f9;
+  --destructive: #ef4444;
+  --destructive-foreground: #fefefe;
+  --border: rgba(71, 85, 105, 0.3);
+  --border-glow: rgba(255, 75, 109, 0.2);
+  --input: rgba(30, 30, 42, 0.8);
+  --input-background: rgba(24, 24, 32, 0.9);
+  --switch-background: rgba(71, 85, 105, 0.4);
+  --ring: #ff4b6d;
+  --font-weight-medium: 600;
+  --font-weight-normal: 400;
+  --chart-1: #ff4b6d;
+  --chart-2: #22d3ee;
+  --chart-3: #fbbf24;
+  --chart-4: #a78bfa;
+  --chart-5: #fb7185;
+  --sidebar: rgba(15, 15, 20, 0.95);
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #ff4b6d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(30, 30, 42, 0.8);
+  --sidebar-accent-foreground: #e2e8f0;
+  --sidebar-border: rgba(71, 85, 105, 0.3);
+  --sidebar-ring: #ff4b6d;
+  
+  /* Glassmorphism effects */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  
+  /* Glow effects */
+  --glow-primary: 0 0 20px rgba(255, 75, 109, 0.3);
+  --glow-secondary: 0 0 20px rgba(34, 211, 238, 0.2);
+  --glow-accent: 0 0 15px rgba(167, 139, 250, 0.25);
+  
+  /* Enhanced dark mode accessibility */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --animation-duration: 0.2s;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* Dark mode specific color utilities */
+  --color-glass-bg: var(--glass-bg, rgba(255, 255, 255, 0.05));
+  --color-glass-border: var(--glass-border, rgba(255, 255, 255, 0.1));
+  --color-primary-glow: var(--primary-glow, rgba(255, 75, 109, 0.3));
+  --color-card-gradient: var(--card-gradient, var(--card));
+  --color-background-solid: var(--background-solid, var(--background));
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply text-foreground transition-all duration-500;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Enhanced body background for dark mode */
+  body {
+    background: var(--background-solid, var(--background));
+  }
+
+  .dark body {
+    background: var(--background);
+    position: relative;
+  }
+
+  /* Subtle animated background pattern for dark mode */
+  .dark body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(255, 75, 109, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(34, 211, 238, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 40% 80%, rgba(167, 139, 250, 0.02) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+    animation: backgroundShift 20s ease-in-out infinite;
+  }
+
+  @keyframes backgroundShift {
+    0%, 100% { opacity: 0.7; }
+    33% { opacity: 0.4; }
+    66% { opacity: 0.8; }
+  }
+
+  /* Improved focus styles for accessibility */
+  *:focus-visible {
+    outline: var(--focus-ring-width) solid var(--ring);
+    outline-offset: var(--focus-ring-offset);
+    border-radius: 4px;
+  }
+
+  /* Ensure proper contrast for focus states */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: var(--focus-ring-width) solid var(--ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  /* Screen reader only class */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .sr-only.focus:focus,
+  .sr-only.focus-within:focus-within {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    * {
+      border-width: 2px;
+    }
+    
+    button, a, input, textarea, select {
+      border: 2px solid var(--border);
+    }
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Better text rendering */
+  h1, h2, h3, h4, h5, h6 {
+    text-rendering: optimizeLegibility;
+  }
+
+  p, li {
+    text-rendering: optimizeSpeed;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* 3D Animation Utilities */
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .perspective-2000 {
+    perspective: 2000px;
+  }
+  
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  
+  .transform-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .rotate-x-12 {
+    transform: rotateX(12deg);
+  }
+  
+  .rotate-y-12 {
+    transform: rotateY(12deg);
+  }
+  
+  .-rotate-x-12 {
+    transform: rotateX(-12deg);
+  }
+  
+  .-rotate-y-12 {
+    transform: rotateY(-12deg);
+  }
+  
+  .translate-z-10 {
+    transform: translateZ(10px);
+  }
+  
+  .translate-z-20 {
+    transform: translateZ(20px);
+  }
+  
+  .translate-z-50 {
+    transform: translateZ(50px);
+  }
+  
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-8px) rotateX(5deg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  }
+  
+  .card-3d {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .card-3d:hover {
+    transform: translateY(-12px) rotateX(8deg) rotateY(5deg);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+  }
+
+  /* Enhanced dark mode card effects */
+  .dark .card-3d {
+    background: var(--card-gradient);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  
+  .dark .card-3d:hover {
+    box-shadow: 
+      0 25px 60px rgba(0,0,0,0.4),
+      0 0 30px var(--primary-glow),
+      inset 0 1px 0 rgba(255,255,255,0.1);
+    border-color: var(--border-glow);
+    background: linear-gradient(135deg, 
+      rgba(40, 40, 52, 0.95) 0%, 
+      rgba(25, 25, 35, 0.98) 100%
+    );
+  }
+
+  /* Glassmorphism utility classes for dark mode */
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .dark .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Glow effects for dark mode */
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-secondary {
+    box-shadow: var(--glow-secondary);
+  }
+
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+
+  /* Enhanced button styling for dark mode */
+  .dark button {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dark button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.1), 
+      transparent
+    );
+    transition: left 0.5s;
+  }
+
+  .dark button:hover::before {
+    left: 100%;
+  }
+
+  /* Dark mode gradient backgrounds */
+  .dark-gradient-primary {
+    background: linear-gradient(135deg, 
+      rgba(255, 75, 109, 0.1) 0%, 
+      rgba(34, 211, 238, 0.05) 50%, 
+      rgba(167, 139, 250, 0.08) 100%
+    );
+  }
+
+  .dark-gradient-card {
+    background: var(--card-gradient);
+  }
+
+  /* Enhanced dark mode text effects */
+  .dark .text-glow {
+    text-shadow: 0 0 10px rgba(255, 75, 109, 0.3);
+  }
+
+  .dark .text-glow-secondary {
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+  }
+
+  .dark .text-glow-accent {
+    text-shadow: 0 0 8px rgba(167, 139, 250, 0.3);
+  }
+
+  /* Dark mode border effects */
+  .dark-border-glow {
+    border: 1px solid var(--border-glow);
+    box-shadow: 0 0 10px rgba(255, 75, 109, 0.1);
+  }
+
+  /* Improved dark mode input styling */
+  .dark input,
+  .dark textarea,
+  .dark select {
+    background: var(--input-background);
+    border: 1px solid rgba(71, 85, 105, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .dark input:focus,
+  .dark textarea:focus,
+  .dark select:focus {
+    background: rgba(30, 30, 42, 0.9);
+    border-color: var(--primary);
+    box-shadow: 
+      0 0 0 2px rgba(255, 75, 109, 0.2),
+      0 0 10px rgba(255, 75, 109, 0.1);
+  }
+  
+  .float-animation {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .float-delayed {
+    animation: float 3s ease-in-out infinite;
+    animation-delay: 1s;
+  }
+  
+  .pulse-3d {
+    animation: pulse3d 2s ease-in-out infinite;
+  }
+  
+  .rotate-slow {
+    animation: rotateSlow 20s linear infinite;
+  }
+  
+  .tilt-on-hover {
+    transition: transform 0.3s ease;
+  }
+  
+  .tilt-on-hover:hover {
+    transform: perspective(1000px) rotateX(10deg) rotateY(-10deg) scale3d(1.05, 1.05, 1.05);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotateX(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateX(5deg);
+  }
+}
+
+@keyframes pulse3d {
+  0%, 100% {
+    transform: scale3d(1, 1, 1);
+  }
+  50% {
+    transform: scale3d(1.05, 1.05, 1.05);
+  }
+}
+
+@keyframes rotateSlow {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+/* Dark mode specific animations */
+@keyframes darkGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 75, 109, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 75, 109, 0.4);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+    opacity: 0.3;
+  }
+  33% {
+    transform: translateY(-20px) translateX(10px) rotate(120deg);
+    opacity: 0.6;
+  }
+  66% {
+    transform: translateY(-10px) translateX(-15px) rotate(240deg);
+    opacity: 0.4;
+  }
+}
+
+/* Dark mode particle effects */
+.dark-particles {
+  position: relative;
+  overflow: hidden;
+}
+
+.dark-particles::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, rgba(255, 75, 109, 0.3), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(34, 211, 238, 0.2), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(167, 139, 250, 0.3), transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(251, 113, 133, 0.2), transparent);
+  background-repeat: repeat;
+  background-size: 150px 100px;
+  animation: particleFloat 15s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Enhanced scrollbar with 3D feel and theme support */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--muted);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, var(--primary), var(--chart-2));
+  border-radius: 10px;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, var(--chart-2), var(--primary));
+  transform: scale(1.1);
+}
+
+/* Enhanced dark mode scrollbar */
+.dark ::-webkit-scrollbar-track {
+  background: rgba(30, 30, 42, 0.4);
+  border: 1px solid rgba(71, 85, 105, 0.2);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, 
+    rgba(255, 75, 109, 0.8) 0%, 
+    rgba(34, 211, 238, 0.6) 50%, 
+    rgba(167, 139, 250, 0.7) 100%
+  );
+  box-shadow: 
+    inset 0 0 5px rgba(255,255,255,0.1),
+    0 0 10px rgba(255, 75, 109, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, 
+    rgba(255, 75, 109, 1) 0%, 
+    rgba(34, 211, 238, 0.8) 50%, 
+    rgba(167, 139, 250, 0.9) 100%
+  );
+  box-shadow: 
+    inset 0 0 8px rgba(255,255,255,0.2),
+    0 0 15px rgba(255, 75, 109, 0.5);
+}
+
+/* Custom scrollbar for Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) var(--muted);
+}
+
+.dark * {
+  scrollbar-color: rgba(255, 75, 109, 0.8) rgba(30, 30, 42, 0.4);
+}
